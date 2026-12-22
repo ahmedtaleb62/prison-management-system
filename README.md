@@ -1,24 +1,41 @@
-# Prison Management System
+# Système de gestion pénitentiaire
 
-## 📌 Description
-Un système web complet de gestion de prison développé avec **Laravel** et **MySQL**.  
-Il permet au directeur de gérer les prisonniers, les officiers, les avocats, les médecins, la répartition des cellules et le suivi médical.  
+Application web de gestion administrative des dossiers, intervenants et cellules, développée avec Laravel.
 
-## ✨ Fonctionnalités
-- Gestion des prisonniers : ajout, modification, suppression.  
-- Attribution d’un officier, d’un avocat et d’un médecin à chaque prisonnier.  
-- Suivi de l’état de santé des prisonniers (diagnostics, traitements).  
-- Gestion des cellules (capacité, occupation).  
-- Rapports et statistiques (crimes, durée des peines, état de santé).  
+## Fonctionnalités
+- Gestion des dossiers des détenus, officiers, avocats et médecins.
+- Gestion des cellules, visites et demandes de visite.
+- Tableau de bord administratif, rapports et impression des dossiers.
+- Espaces d’authentification pour administrateurs et utilisateurs.
 
-## 🛠️ Technologies utilisées
-- **Backend :** Laravel  
-- **Frontend :** Blade + Bootstrap / TailwindCSS  
-- **Base de données :** MySQL  
-- **Authentification :** Laravel Breeze / Jetstream  
+## Technologies
+PHP 8.1+ · Laravel 10 · MySQL · Blade · Dompdf.
 
-## 🚀 Installation
-1. Cloner le projet :
-   ```bash
-   git clone https://github.com/votre-compte/prison-management-system.git
-   cd prison-management-system
+## Installation locale
+
+Prérequis : PHP, Composer, Node.js/npm et MySQL.
+
+```bash
+git clone https://github.com/ahmedtaleb62/prison-management-system.git
+cd prison-management-system
+composer install
+cp .env.example .env
+php artisan key:generate
+npm install
+npm run build
+```
+
+Configurer une base MySQL de développement dans `.env`, examiner les migrations puis exécuter :
+
+```bash
+php artisan migrate
+php artisan serve
+```
+
+## Structure
+- `app/` : modèles et contrôleurs.
+- `routes/` : routes web.
+- `resources/` : vues et ressources frontend.
+- `database/` : migrations et données de développement.
+
+Projet de démonstration : utiliser exclusivement des données fictives et vérifier les autorisations avant tout déploiement.
